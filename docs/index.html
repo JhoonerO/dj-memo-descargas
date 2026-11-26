@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ Memo · El DJ con IA para tu negocio</title>
+<meta name="description" content="DJ Memo pone la música de tu negocio solo: la busca, la analiza y la mezcla al ritmo como un DJ. Tú solo le dices qué quieres. Gratis para Windows.">
+<meta property="og:title" content="DJ Memo · El DJ con IA para tu negocio">
+<meta property="og:description" content="Mezcla al ritmo, arma sesiones por género, recibe pedidos por QR y obedece órdenes en lenguaje normal.">
+<meta property="og:image" content="https://jhoonero.github.io/dj-memo-descargas/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04130e">
+<link rel="icon" href="img/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #04130e;
+    --bg2: #071d16;
+    --card: rgba(255,255,255,.045);
+    --line: rgba(255,255,255,.09);
+    --text: #eef5f1;
+    --muted: #9fb3aa;
+    --green: #2ee0a0;
+    --amber: #ffb13d;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 400 17px/1.6 Onest, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: Unbounded, Onest, sans-serif; letter-spacing: -.02em; line-height: 1.1; margin: 0; }
+  .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
+
+  /* fondo */
+  .glow { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(900px 600px at 15% -10%, rgba(46,224,160,.20), transparent 60%),
+      radial-gradient(700px 500px at 95% 10%, rgba(255,177,61,.12), transparent 60%),
+      linear-gradient(180deg, var(--bg2), var(--bg) 60%); }
+
+  /* barra */
+  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: rgba(4,19,14,.72); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 24px; height: 66px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 700 19px Unbounded, sans-serif; text-decoration: none; }
+  .brand img { width: 34px; height: 34px; }
+  nav .links { display: flex; gap: 22px; margin-left: auto; }
+  nav .links a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; }
+  nav .links a:hover { color: var(--text); }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 14px 24px;
+    font: 600 16px Onest, sans-serif; text-decoration: none; border: 1px solid transparent; cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-main { background: var(--green); color: #032217; box-shadow: 0 10px 30px -8px rgba(46,224,160,.55); }
+  .btn-main:hover { box-shadow: 0 14px 36px -8px rgba(46,224,160,.7); }
+  .btn-ghost { border-color: var(--line); background: var(--card); }
+  .btn-sm { padding: 9px 16px; font-size: 14px; }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* portada */
+  header.hero { padding: 84px 0 40px; text-align: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 14px; }
+  .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+  .hero h1 { font-size: clamp(38px, 6.4vw, 76px); margin: 22px auto 18px; max-width: 15ch; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--green), var(--amber));
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { color: var(--muted); font-size: clamp(17px, 2vw, 20px); max-width: 640px; margin: 0 auto 32px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .fine { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+  .shot { margin: 56px auto 0; position: relative; }
+  .shot::before { content: ""; position: absolute; inset: 8% 6% -4%; z-index: -1; filter: blur(60px);
+    background: linear-gradient(90deg, rgba(46,224,160,.35), rgba(255,177,61,.25)); border-radius: 40px; }
+  .frame { border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.14);
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); background: #0a2219; }
+  .frame .bar { display: flex; gap: 7px; padding: 11px 14px; background: rgba(255,255,255,.05); border-bottom: 1px solid var(--line); }
+  .frame .bar span { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.16); }
+
+  /* frases */
+  .says { padding: 64px 0 8px; }
+  .says-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .say { padding: 12px 18px; border-radius: 16px 16px 16px 4px; background: var(--card); border: 1px solid var(--line);
+    font-size: 16px; }
+  .say::before { content: "“"; color: var(--green); font-weight: 600; margin-right: 2px; }
+  .say::after { content: "”"; color: var(--green); font-weight: 600; margin-left: 2px; }
+  .says p { text-align: center; color: var(--muted); margin: 0 0 20px; font-size: 15px; }
+
+  /* secciones */
+  section { padding: 96px 0 0; }
+  .kicker { color: var(--green); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  .head { max-width: 680px; margin-bottom: 44px; }
+  .head h2 { font-size: clamp(28px, 3.6vw, 44px); margin: 10px 0 14px; }
+  .head p { color: var(--muted); margin: 0; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .card .ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; margin-bottom: 18px;
+    background: rgba(46,224,160,.12); color: var(--green); }
+  .card .ic.a { background: rgba(255,177,61,.13); color: var(--amber); }
+  .card .ic svg { width: 22px; height: 22px; }
+  .card h3 { font-size: 18px; margin-bottom: 8px; }
+  .card p { color: var(--muted); margin: 0; font-size: 16px; }
+
+  /* vitrina */
+  .show { display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px; align-items: stretch; }
+  .show .card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .show .txt { padding: 26px 26px 22px; }
+  .show .txt h3 { font-size: 20px; margin-bottom: 8px; }
+  .show .txt p { color: var(--muted); margin: 0; }
+  .show .pic { margin-top: auto; padding: 0 26px; }
+  .show .pic img { border-radius: 14px 14px 0 0; border: 1px solid var(--line); border-bottom: 0; }
+  .show .phone img { max-width: 300px; margin-inline: auto; border-radius: 26px 26px 0 0; }
+
+  /* pasos */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+  .step { counter-increment: s; position: relative; padding-top: 70px; }
+  .step::before { content: counter(s); position: absolute; top: 22px; left: 26px; width: 34px; height: 34px; border-radius: 50%;
+    display: grid; place-items: center; font: 700 15px Unbounded, sans-serif; background: var(--green); color: #032217; }
+
+  /* para quién */
+  .who { display: flex; flex-wrap: wrap; gap: 10px; }
+  .who span { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-weight: 500; }
+
+  /* preguntas */
+  .faq { display: grid; gap: 10px; max-width: 820px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 4px 22px; }
+  summary { cursor: pointer; list-style: none; padding: 16px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--green); font: 500 22px/1 Onest, sans-serif; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin: 0 0 18px; }
+
+  /* cierre */
+  .final { margin-top: 110px; text-align: center; border-radius: 30px; padding: 64px 24px; border: 1px solid var(--line);
+    background: radial-gradient(600px 300px at 50% 0%, rgba(46,224,160,.18), transparent 70%), var(--card); }
+  .final img { width: 72px; margin: 0 auto 18px; }
+  .final h2 { font-size: clamp(28px, 4vw, 46px); margin-bottom: 12px; }
+  .final p { color: var(--muted); margin: 0 0 28px; }
+
+  footer { padding: 48px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 24px; }
+
+  @media (max-width: 900px) {
+    .grid, .steps { grid-template-columns: 1fr 1fr; }
+    .show { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    nav .links { display: none; }
+    nav .btn-sm { margin-left: auto; }
+    header.hero { padding-top: 56px; }
+    .grid, .steps { grid-template-columns: 1fr; }
+    section { padding-top: 72px; }
+    .frame .bar { padding: 8px 10px; }
+    .frame .bar span { width: 8px; height: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/logo.svg" alt="">DJ Memo</a>
+    <div class="links">
+      <a href="#funciones">Funciones</a>
+      <a href="#como">Cómo empezar</a>
+      <a href="#preguntas">Preguntas</a>
+    </div>
+    <a class="btn btn-main btn-sm js-dl" href="https://github.com/JhoonerO/dj-memo-descargas/releases/latest">Descargar</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="pill"><i></i>Gratis para Windows 10 y 11</span>
+    <h1>El DJ que <em>nunca se cansa</em></h1>
+    <p class="lead">DJ Memo pone la música de tu negocio solo: la busca, la analiza y la mezcla al ritmo como un DJ de verdad. Tú solo le dices qué quieres escuchar.</p>
+    <div class="cta">
+      <a class="btn btn-main js-dl" href="https://github.com/JhoonerO/dj-memo-descargas/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+        Descargar para Windows
+      </a>
+      <a class="btn btn-ghost" href="#funciones">Ver qué hace</a>
+    </div>
+    <div class="fine"><span class="js-ver">Última versión</span> · instalador de unos 120 MB</div>
+
+    <div class="shot">
+      <div class="frame">
+        <div class="bar"><span></span><span></span><span></span></div>
+        <img src="img/cabina.webp" width="1800" height="803" alt="La cabina de DJ Memo: dos platos con BPM y tono, la mezcla en curso, el pad de efectos y el chat para pedirle música">
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="says">
+  <div class="wrap">
+    <p>Le hablas como a una persona</p>
+    <div class="says-row">
+      <span class="say">pon una hora de champeta que vaya subiendo</span>
+      <span class="say">salsa suave hasta las 10 y luego que suba</span>
+      <span class="say">quita esa y pon algo de Grupo Niche</span>
+      <span class="say">reggaetón viejo para cerrar la noche</span>
+    </div>
+  </div>
+</div>
+
+<section id="funciones">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">Funciones</div>
+      <h2>Mezcla como un DJ, no como una playlist</h2>
+      <p>Escucha cada canción antes de ponerla: sabe su velocidad, su tono, dónde cantan y dónde explota. Con eso decide cuándo y cómo entrar a la siguiente.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2m3-5v10m4-13v16m4-11v6m4-4v2"/></svg></div>
+        <h3>Mezclas al ritmo</h3>
+        <p>Cuadra los beats de las dos canciones y cambia en el tiempo justo, sin encimar voces y con técnicas distintas según el género.</p>
+      </div>
+      <div class="card">
+        <div class="ic a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="17" r="3"/></svg></div>
+        <h3>Sesiones por género</h3>
+        <p>Pídele «una hora de salsa colombiana» y arma la lista, revisa que sean del género y la ordena para que la energía suba.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+        <h3>Obedece en lenguaje normal</h3>
+        <p>Escríbele lo que quieres y él busca, encola, cambia el ambiente o ajusta la energía. Funciona con la inteligencia artificial de Claude.</p>
+      </div>
+      <div class="card">
+        <div class="ic a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3m4 0v4h-4m-3 0v-3"/></svg></div>
+        <h3>Pedidos por QR</h3>
+        <p>Tus clientes escanean un código con el celular, buscan su canción y el DJ la mete en la cola y la mezcla cuando toca.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg></div>
+        <h3>Pantalla para la TV</h3>
+        <p>Muestra lo que suena, lo que viene y el QR para pedir. Ábrela en el televisor del local.</p>
+      </div>
+      <div class="card">
+        <div class="ic a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Música por horario</h3>
+        <p>Programa franjas: vallenato suave en la tarde y fiesta desde las 9. Cambia solo, a la hora que le dijiste.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div>
+        <h3>Pad de efectos</h3>
+        <p>Corneta, sirena, scratch, explosión y más, que caen justo en el beat. El DJ también los usa solo en los momentos clave.</p>
+      </div>
+      <div class="card">
+        <div class="ic a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 2 2.3l-1.4 7A2 2 0 0 1 18.4 21H7V10l4.3-7.2A1.9 1.9 0 0 1 15 5.9z"/></svg></div>
+        <h3>Aprende de ti</h3>
+        <p>Califica sus mezclas con un pulgar y ajusta su estilo a tu gusto con el tiempo.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg></div>
+        <h3>Graba la sesión</h3>
+        <p>Guarda la noche completa en MP3 y lleva el historial de todo lo que sonó.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">Para tu público</div>
+      <h2>Que tus clientes también pongan la música</h2>
+      <p>Sin apps ni registros: un QR en la mesa y una pantalla en la pared.</p>
+    </div>
+    <div class="show">
+      <div class="card">
+        <div class="txt">
+          <h3>Pedidos desde el celular</h3>
+          <p>Escanean, buscan y tocan «Pedir». Tú decides si se aceptan pedidos y cuántos puede hacer cada persona.</p>
+        </div>
+        <div class="pic phone"><img src="img/pedir.webp" width="620" height="882" alt="Página de pedidos en un celular: lo que suena ahora y una lista de canciones con el botón Pedir" loading="lazy"></div>
+      </div>
+      <div class="card">
+        <div class="txt">
+          <h3>Pantalla para la TV</h3>
+          <p>La canción que suena en grande, la que viene después y el código para pedir.</p>
+        </div>
+        <div class="pic"><img src="img/pantalla.webp" width="1600" height="900" alt="Pantalla de TV de DJ Memo con la canción que suena, la siguiente y un código QR para pedir" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">Cómo empezar</div>
+      <h2>Listo en tres pasos</h2>
+    </div>
+    <div class="steps">
+      <div class="card step">
+        <h3>Descárgalo e instálalo</h3>
+        <p>Abre el instalador. Si Windows muestra «Windows protegió su PC», toca <b>Más información → Ejecutar de todas formas</b>.</p>
+      </div>
+      <div class="card step">
+        <h3>Conecta la IA</h3>
+        <p>En <b>Ajustes</b>, pega tu clave de <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a>. Sin clave también funciona, en modo básico.</p>
+      </div>
+      <div class="card step">
+        <h3>Dile qué poner</h3>
+        <p>Agrega tu música o pídele un género y una duración. Él busca, analiza y empieza a mezclar.</p>
+      </div>
+    </div>
+
+    <div class="head" style="margin:72px 0 20px">
+      <div class="kicker">Para quién</div>
+      <h2>Para cualquier lugar con parlantes</h2>
+    </div>
+    <div class="who">
+      <span>Bares</span><span>Discotecas</span><span>Restaurantes</span><span>Gimnasios</span>
+      <span>Peluquerías y barberías</span><span>Tiendas</span><span>Fiestas en casa</span><span>Eventos</span>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">Preguntas</div>
+      <h2>Lo que la gente pregunta</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>¿Cuánto cuesta?</summary>
+        <p>DJ Memo es gratis. La parte de inteligencia artificial usa Claude con tu propia clave: Anthropic te cobra directamente según lo que uses, y puedes ponerle un límite de gasto en tu cuenta. Sin clave, el DJ igual mezcla y pone música solo.</p>
+      </details>
+      <details>
+        <summary>¿Por qué Windows dice que protegió mi PC?</summary>
+        <p>Porque el instalador todavía no tiene firma digital comprada. Es normal en programas nuevos: toca <b>Más información → Ejecutar de todas formas</b>. Solo pasa la primera vez.</p>
+      </details>
+      <details>
+        <summary>¿Funciona en Mac, Android o iPhone?</summary>
+        <p>Por ahora solo en computadores con Windows 10 u 11. Los celulares sirven para hacer pedidos por QR y la TV para mostrar la pantalla, conectados al mismo Wi-Fi.</p>
+      </details>
+      <details>
+        <summary>¿Necesita internet?</summary>
+        <p>Para buscar canciones nuevas, para la inteligencia artificial y para recibir actualizaciones, sí. Con tu música ya cargada puede seguir mezclando aunque se caiga el internet.</p>
+      </details>
+      <details>
+        <summary>¿Cómo se actualiza?</summary>
+        <p>Solo. Cuando hay versión nueva aparece un aviso arriba; con un clic se actualiza y se vuelve a abrir, sin perder tu música, tus ajustes ni tu clave.</p>
+      </details>
+      <details>
+        <summary>¿Puedo usarlo en mi negocio?</summary>
+        <p>Sí. Ten en cuenta que para poner música en un lugar público tu negocio necesita su licencia de derechos de autor (en Colombia, con SAYCO y ACINPRO), igual que con cualquier reproductor. Usa música que tengas derecho a usar.</p>
+      </details>
+    </div>
+
+    <div class="final">
+      <img src="img/logo.svg" alt="">
+      <h2>Pon a DJ Memo a trabajar</h2>
+      <p>Gratis para Windows. Tu música, mezclada como un DJ, toda la noche.</p>
+      <a class="btn btn-main js-dl" href="https://github.com/JhoonerO/dj-memo-descargas/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+        Descargar DJ Memo
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>DJ Memo</span>
+    <span><a href="https://github.com/JhoonerO/dj-memo-descargas/releases">Todas las versiones</a></span>
+  </div>
+</footer>
+
+<script>
+  // Enlaza los botones directo al instalador de la última versión
+  fetch("https://api.github.com/repos/JhoonerO/dj-memo-descargas/releases/latest")
+    .then(r => r.ok ? r.json() : null)
+    .then(rel => {
+      if (!rel) return;
+      const exe = (rel.assets || []).find(a => /\.exe$/i.test(a.name));
+      if (exe) {
+        document.querySelectorAll(".js-dl").forEach(a => a.href = exe.browser_download_url);
+        const mb = Math.round(exe.size / 1e6);
+        document.querySelector(".js-ver").textContent = "Versión " + rel.tag_name.replace(/^v/, "") + " · " + mb + " MB";
+        document.querySelector(".fine").lastChild.textContent = "";
+      }
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>

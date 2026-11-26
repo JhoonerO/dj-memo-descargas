@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="DJ Memo">
+  <defs>
+    <linearGradient id="disco" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#19b582"/>
+      <stop offset="0.45" stop-color="#06402f"/>
+      <stop offset="1" stop-color="#021a13"/>
+    </linearGradient>
+    <linearGradient id="reflejo" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#5ff2bb" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#5ff2bb" stop-opacity="0"/>
+      <stop offset="1" stop-color="#5ff2bb" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="onda" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7df5c6"/>
+      <stop offset="0.55" stop-color="#22d695"/>
+      <stop offset="1" stop-color="#0fb87c"/>
+    </linearGradient>
+    <clipPath id="circulo"><circle cx="512" cy="492" r="300"/></clipPath>
+    <path id="m" d="M120 540 C120 660 200 672 226 590 C258 480 252 360 296 360 C366 360 432 596 512 596 C592 596 658 360 728 360 C772 360 766 480 798 590 C824 672 904 660 904 540"/>
+  </defs>
+
+  <!-- disco de vinilo -->
+  <circle cx="512" cy="492" r="307" fill="#0a5a41"/>
+  <circle cx="512" cy="492" r="300" fill="url(#disco)"/>
+  <g clip-path="url(#circulo)">
+    <path d="M512 492 L140 760 A460 460 0 0 0 420 940 Z" fill="url(#reflejo)" opacity="0.5"/>
+    <path d="M512 492 L880 150 A500 500 0 0 1 960 330 Z" fill="url(#reflejo)" opacity="0.6"/>
+  </g>
+  <g fill="none" stroke="#021510" stroke-width="7" opacity="0.8">
+    <circle cx="512" cy="492" r="262"/>
+    <circle cx="512" cy="492" r="232"/>
+    <circle cx="512" cy="492" r="202"/>
+    <circle cx="512" cy="492" r="172"/>
+    <circle cx="512" cy="492" r="142"/>
+  </g>
+  <circle cx="512" cy="492" r="78" fill="#0d7354"/>
+  <circle cx="512" cy="492" r="78" fill="none" stroke="#4be3ab" stroke-width="4" opacity="0.7"/>
+  <circle cx="512" cy="492" r="15" fill="#021510"/>
+
+  <!-- onda de sonido que forma la M -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#m" stroke="#021510" stroke-opacity="0.5" stroke-width="108" transform="translate(0 18)" clip-path="url(#circulo)"/>
+    <use href="#m" stroke="#0a5a41" stroke-width="104"/>
+    <use href="#m" stroke="url(#onda)" stroke-width="92"/>
+    <use href="#m" stroke="#d6fff0" stroke-opacity="0.75" stroke-width="6" transform="translate(0 -35)"/>
+  </g>
+</svg>

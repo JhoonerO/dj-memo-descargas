@@ -7,6 +7,7 @@ normal («pon una hora de champeta que vaya subiendo»).
 ## Instalar (Windows 10 u 11)
 
 1. Baja **`DJMemo-Setup-X.Y.Z.exe`** de la [última versión](../../releases/latest).
+   O entra a la página: https://jhoonero.github.io/dj-memo-descargas/
 2. Ábrelo. Como el instalador no está firmado, Windows puede mostrar «Windows protegió su PC»:
    toca **Más información → Ejecutar de todas formas**.
 3. Al terminar queda el ícono **DJ Memo** en el escritorio.
